@@ -1,0 +1,85 @@
+<html>
+    <head>
+        <link rel="stylesheet" type="text/css" href="style.css">
+        <title>Weather Advice App</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                max-width: 600px;
+                margin: 20px auto;
+                padding: 20px;
+            }
+            .weather-container {
+                margin-bottom: 20px;
+            }
+            button {
+                padding: 5px 15px;
+                background-color: #4CAF50;
+                color: white;
+                border: none;
+                border-radius: 4px;
+                cursor: pointer;
+            }
+            button:hover {
+                background-color: #45a049;
+            }
+            #outputText {
+                margin-top: 15px;
+                padding: 10px;
+                background-color: #f8f8f8;
+                border-radius: 4px;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="weather-container">
+            <label for="weather">What's the weather like? </label>
+            <select id="weather">
+                <option value="">-- Select Weather --</option>
+                <option value="sunny">Sunny</option>
+                <option value="windy">Windy</option>
+                <option value="rainy">Rainy</option>
+                <option value="snowy">Snowy</option>
+                <option value="cloudy">Cloudy</option>
+            </select>
+            <button onclick="btnPressed()">Get Advice</button>
+        </div>
+        <p id="outputText">Select a weather condition to get advice.</p>
+
+        <script>
+            function btnPressed(){
+              var weatherSelected = document.getElementById("weather").value;
+              var outputElement = document.getElementById("outputText");
+              
+              if (!weatherSelected) {
+                  outputElement.textContent = "Please select a weather condition.";
+                  return;
+              }
+              
+              var advice;
+              
+              switch(weatherSelected){
+                case "sunny":
+                    advice = "Wear your sunglasses and apply sunscreen.";
+                    break;
+                case "windy":
+                    advice = "Wear a jacket and secure loose items.";
+                    break;
+                case "rainy":
+                    advice = "Wear a raincoat and carry an umbrella.";
+                    break;
+                case "snowy":
+                    advice = "Dress warmly with layers and wear boots.";
+                    break;
+                case "cloudy":
+                    advice = "Carry a jacket. It might rain later.";
+                    break;
+                default:
+                    advice = "No specific advice available for this weather condition.";
+              }
+              
+              outputElement.textContent = "Weather advice: " + advice;
+            }
+        </script>
+    </body>
+</html>

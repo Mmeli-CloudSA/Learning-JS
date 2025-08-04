@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Demonstration</title>
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --text: #1f2937;
+            --background: #f9fafb;
+            --border: #e5e7eb;
+        }
+        
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: var(--background);
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 0.5rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+        }
+        
+        h1 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+        
+        p {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        
+        .math-operation {
+            background-color: #f3f4f6;
+            padding: 1rem;
+            border-radius: 0.375rem;
+            font-family: 'Courier New', monospace;
+            display: inline-block;
+            margin-top: 0.5rem;
+        }
+        
+        .highlight {
+            color: var(--primary);
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 id="heading"></h1>
+        <p id="message"></p>
+        <div id="calculation" class="math-operation"></div>
+    </div>
+
+    <script>
+        // Using const for values that won't change
+        const greeting = "Hello everyone";
+        const learningMessage = "I love learning";
+        const techMessage = "JavaScript is awesome";
+        
+        // Mathematical constants
+        const numA = 7;
+        const numB = 10;
+        
+        // DOM elements
+        const headingElement = document.getElementById("heading");
+        const messageElement = document.getElementById("message");
+        const calculationElement = document.getElementById("calculation");
+        
+        // Set content with template literals for better readability
+        headingElement.textContent = greeting;
+        messageElement.innerHTML = `${learningMessage} <span class="highlight">JavaScript</span>. ${techMessage}`;
+        
+        // Calculation with clear formatting
+        calculationElement.textContent = `${numA} × ${numB} = ${numA * numB}`;
+        
+        // Bonus: Console output for debugging
+        console.log("Page content loaded successfully");
+        console.log(`Calculation result: ${numA * numB}`);
+    </script>
+</body>
+</html>

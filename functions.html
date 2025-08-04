@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive JavaScript Demo</title>
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --text: #2b2d42;
+            --background: #f8f9fa;
+            --highlight: #4cc9f0;
+        }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: var(--background);
+            color: var(--text);
+            text-align: center;
+            transition: background-color 0.3s ease;
+        }
+        
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            width: 90%;
+        }
+        
+        h1 {
+            color: var(--primary);
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        h1:hover {
+            color: var(--secondary);
+            transform: scale(1.05);
+        }
+        
+        .math-result {
+            font-size: 1.5rem;
+            margin: 1.5rem 0;
+            padding: 1rem;
+            background-color: rgba(70, 97, 238, 0.1);
+            border-radius: 0.5rem;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .math-expression {
+            color: var(--secondary);
+            font-weight: bold;
+        }
+        
+        .interactive-section {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            border-top: 1px solid var(--highlight);
+        }
+        
+        button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 0.5rem;
+        }
+        
+        button:hover {
+            background-color: var(--secondary);
+            transform: translateY(-2px);
+        }
+        
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 id="heading">JavaScript</h1>
+        
+        <div class="math-result">
+            The sum of <span class="math-expression">10 + 7</span> is: 
+            <strong id="addition"></strong>
+        </div>
+        
+        <div class="interactive-section">
+            <button id="toggleText">Toggle Header Text</button>
+            <button id="randomMath">Generate Random Calculation</button>
+            
+            <div id="randomResult" class="math-result hidden"></div>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const headingElement = document.getElementById('heading');
+        const additionElement = document.getElementById('addition');
+        const toggleButton = document.getElementById('toggleText');
+        const randomMathButton = document.getElementById('randomMath');
+        const randomResultElement = document.getElementById('randomResult');
+        
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', () => {
+            // Set initial addition result
+            additionElement.textContent = addNumbers(10, 7);
+            
+            // Set up event listeners
+            toggleButton.addEventListener('click', changeText);
+            randomMathButton.addEventListener('click', generateRandomCalculation);
+        });
+        
+        // Toggle heading text
+        function changeText() {
+            headingElement.textContent = headingElement.textContent === 'JavaScript' 
+                ? 'is awesome!' 
+                : 'JavaScript';
+            
+            // Add animation effect
+            headingElement.style.transform = 'scale(1.1)';
+            setTimeout(() => {
+                headingElement.style.transform = 'scale(1)';
+            }, 300);
+        }
+        
+        // Add two numbers
+        function addNumbers(num1, num2) {
+            return num1 + num2;
+        }
+        
+        // Generate random calculation
+        function generateRandomCalculation() {
+            const num1 = Math.floor(Math.random() * 20) + 1;
+            const num2 = Math.floor(Math.random() * 20) + 1;
+            const operations = ['+', '-', '*'];
+            const operation = operations[Math.floor(Math.random() * operations.length)];
+            
+            let result;
+            switch(operation) {
+                case '+': 
+                    result = num1 + num2;
+                    break;
+                case '-':
+                    result = num1 - num2;
+                    break;
+                case '*':
+                    result = num1 * num2;
+                    break;
+            }
+            
+            randomResultElement.innerHTML = `
+                <span class="math-expression">${num1} ${operation} ${num2}</span> = <strong>${result}</strong>
+            `;
+            randomResultElement.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
